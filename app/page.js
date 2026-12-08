@@ -1,123 +1,20 @@
-"use client";
-import { useEffect } from "react";
-
-const featured = [
-  {
-    id: "leadsai",
-    title: "LeadsAI",
-    eyebrow: "Small-business workflow",
-    intro: "I built a lead discovery and outreach app that has sourced 2,000+ business leads and been used by three people.",
-    image: null,
-    imageAlt: "",
-    caption: "[TODO: add a current LeadsAI screenshot or short demo.]",
-    role: "I built the React Native and Electron app, integrating search APIs, account research, and Gmail OAuth outreach.",
-    decisions: "[TODO: explain one important product decision or tradeoff.]",
-    users: "Used by 3 people. The project has sourced 2,000+ business leads with contact emails and addresses.",
-    status: "Prototype",
-    className: "featuredLeads",
-    link: "/projects#leadsai",
-  },
-  {
-    id: "apex-aircraft-care",
-    title: "Apex Aircraft Care + AeroDetail OS",
-    eyebrow: "Aviation operations",
-    intro: "Apex is the aircraft appearance company. AeroDetail OS is the internal software built to organize its work.",
-    image: "/projects/aero-dashboard.webp",
-    imageAlt: "AeroDetail OS dashboard interface",
-    caption: "AeroDetail OS · internal operations dashboard",
-    role: "I started Apex Aircraft Care, then built AeroDetail OS to support the company’s operations.",
-    decisions: "[TODO: describe one choice you made about what to build into AeroDetail OS and what you left out.]",
-    users: "[TODO: clarify who has used AeroDetail OS and whether it supports live customer work.]",
-    status: "In development",
-    className: "featuredAviation",
-    link: "/projects#apex-aircraft-care",
-  },
-  {
-    id: "formforge",
-    title: "FormForge",
-    eyebrow: "Product validation",
-    intro: "An AI content and workflow automation app tested by 20+ beta users.",
-    image: null,
-    imageAlt: "",
-    caption: "[TODO: add a screenshot of the current AI content and workflow app.]",
-    role: "I built the React Native app, adding user accounts and integrations with OpenAI, Gmail, REST APIs, OAuth, and payments.",
-    decisions: "[TODO: describe one product change made after specific beta feedback, and what feedback led to it.]",
-    users: "20+ beta users.",
-    status: "In beta",
-    className: "featuredFormforge",
-    link: "/projects#formforge",
-  },
-];
-
-export default function Home() {
-  useEffect(() => {
-    const io = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible")), { threshold: 0.08 });
-    document.querySelectorAll(".reveal").forEach((element) => io.observe(element));
-    const scroll = () => {
-      const doc = document.documentElement;
-      const progress = document.querySelector("#progress");
-      if (progress) progress.style.width = `${(doc.scrollTop / (doc.scrollHeight - doc.clientHeight || 1)) * 100}%`;
-    };
-    addEventListener("scroll", scroll, { passive: true });
-    return () => { io.disconnect(); removeEventListener("scroll", scroll); };
-  }, []);
-
-  return <main>
-    <div id="progress" />
-    <nav className="nav shell" aria-label="Main navigation">
-      <a className="brand" href="#top" aria-label="Noah Krynicki home">NK</a>
-      <div className="navlinks"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-      <div className="navright"><a className="resume" href="/resume">Resume ↓</a></div>
-    </nav>
-
-    <header id="top" className="hero shell">
-      <div className="availability"><i /> IMPLEMENTATION · PRODUCT OPERATIONS · TECHNICAL CUSTOMER SUCCESS</div>
-      <h1>I’m Noah, a Fort Worth manager who builds software for problems I’ve seen at work.</h1>
-      <div className="heroBottom"><div>
-        <p>I’m looking for implementation, product operations, and technical customer success roles where I can understand a team’s workflow, improve the tools around it, and help people use them.</p>
-        <div className="heroCtas"><a className="button" href="#work">Selected work ↓</a><a className="button alt" href="/resume">Resume ↗</a><a className="button alt" href="mailto:noahwkry@gmail.com">Email ↗</a></div>
-      </div></div>
-      <div className="heroIndex"><span>FORT WORTH / DFW, TX</span><span>OPEN TO LOCAL, HYBRID, OR REMOTE ROLES</span><a href="https://www.linkedin.com/in/noah-krynicki-48513b312/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
-    </header>
-
-    <section id="work" className="work"><div className="shell">
-      <div className="head reveal"><div><h2>Selected work</h2></div><p>Three projects that connect business workflows, aviation, and product development.</p></div>
-      <div className="featuredList">{featured.map((project) => <article className={`featuredStory ${project.className} reveal`} id={project.id} key={project.id}>
-        <div className={`featuredMedia ${project.image ? "" : "featuredMediaMissing"}`}>{project.image ? <img src={project.image} alt={project.imageAlt} /> : <div className="mediaTodo">{project.caption}</div>}{project.image && <p>{project.caption}</p>}</div>
-        <div className="featuredCopy"><span className="storyEyebrow">{project.eyebrow}</span><h3>{project.title}</h3><p className="storyIntro">{project.intro}</p>
-          <dl><div><dt>My role</dt><dd>{project.role}</dd></div><div><dt>Decision</dt><dd>{project.decisions}</dd></div><div><dt>Who used it</dt><dd>{project.users}</dd></div><div><dt>Status</dt><dd>{project.status}</dd></div></dl>
-          <div className="storyLinks"><a href={project.link}>{project.id === "apex-aircraft-care" ? "Read the aviation case study ↓" : "Read the case study ↓"}</a></div>
-        </div>
-      </article>)}</div>
-      <a className="galleryCta" href="/projects">More projects ↗</a>
-    </div></section>
-
-    <section id="experience" className="experience"><div className="shell">
-      <div className="head light reveal"><div><h2>Experience</h2></div><p>People, process, and technical support in day-to-day work.</p></div>
-      <div className="timeline reveal">
-        <div className="row rowAndy"><span>APR 2025 — NOW</span><div><h3>Andy’s Frozen Custard</h3><p>Manager</p></div><em>Lead shifts of 4–7 in a store serving 400–600 guests daily, with a 22–30 person team. Trained 24+ employees, including managers-in-training and assistant general managers. Support $25K–$35K in weekly sales and oversee about $1K in daily till controls. Keep labor near 20% of sales and about 20 hours under budget. Supported 15% year-over-year sales growth. Partnered with the GM on labor savings and waste control during a period with 20% year-over-year net profit growth from October 2025 to October 2026. <strong>[TODO: add one specific training example and one operating problem you solved.]</strong></em></div>
-        <div className="row"><span>JUN 2026 — NOW</span><div><h3>Apex Aircraft Care</h3><p>Founder</p></div><em>Launched a mobile aircraft detailing venture and built its website, pricing, operating procedures, client communication workflows, and monday.com CRM pipeline. About 200 B2B prospecting touches generated roughly 25 replies, 10 calls, 5 meetings, 2 quotes, and 2 jobs. <strong>[TODO: add what led you to start Apex and one lesson from those early customer conversations.]</strong></em></div>
-        <div className="row"><span>2025 — NOW</span><div><h3>Self-directed projects</h3><p>Software projects</p></div><em>Build and iterate on FormForge, an AI content and workflow app with 20+ beta testers, and LeadsAI, a B2B prospecting app used by 3 people that has sourced 2,000+ leads.</em></div>
-        <div className="row"><span>PROJECT-BASED</span><div><h3>Startup Web Development</h3><p>Independent</p></div><em>Supported 2–3 early-stage ventures with website development and related technical work, without publishing client details. [TODO: clarify your role, services, and one example you can share publicly.]</em></div>
-        <div className="row"><span>VOLUNTEER</span><div><h3>Technical Production &amp; IT Support</h3><p>Church technology team</p></div><em>Troubleshoot audio, projection, hardware, and connectivity issues during live events under time pressure. [TODO: add one specific technical issue you resolved.]</em></div>
-        <div className="row"><span>OCT 2024 — FEB 2026</span><div><h3>Raising Cane’s</h3><p>Trainer and Customer Service Team Member</p></div><em>Trained and onboarded 50+ employees across service and kitchen operations, recognized among top performers, and resolved customer and team issues. <strong>[TODO: confirm these dates because they overlap with Andy’s starting April 2025.]</strong></em></div>
-      </div>
-    </div></section>
-
-    <section id="about"><div className="shell">
-      <div className="head light reveal"><div><h2>About</h2></div></div>
-      <div className="aboutGrid"><div className="portrait reveal"><img src="/noah-krynicki.webp" alt="Noah Krynicki" /></div><div className="copy reveal">
-        <p className="lead">I work in a busy store, started an aviation service business, and build software around the work I know.</p>
-        <p>At Andy’s Frozen Custard, I lead shifts and help solve the problems that interrupt a team’s day. With Apex Aircraft Care, I’m building an aviation appearance business and AeroDetail OS, an internal tool for its work. [TODO: add your personal reason for starting Apex and what you learned from connecting the business to the software.]</p>
-        <p>I’m completing a B.S. in Business Administration, Business Management at Western Governors University, expected 2028. Texas real estate sales agent licensing is in progress.</p>
-        <p className="locationLine">Based in Fort Worth / DFW, Texas. Open to local, hybrid, and remote roles. <a href="https://www.linkedin.com/in/noah-krynicki-48513b312/" target="_blank" rel="noreferrer">LinkedIn ↗</a></p>
-      </div></div>
-    </div></section>
-
-    <section className="moreProjects"><div className="shell"><div className="head light reveal"><div><h2>More projects</h2></div><p>Other software projects and experiments live in the full archive.</p></div><a className="galleryCta" href="/projects">Browse the project archive ↗</a></div></section>
-
-    <section id="contact" className="contact shell"><span className="no reveal">CONTACT</span><h2 className="reveal">Looking for a teammate<br /><em>who can make it work?</em></h2><p className="reveal">I’m pursuing implementation, product operations, and technical customer success roles. Email is the best way to reach me, and I aim to reply within one business day.</p><div className="buttons reveal"><a className="button" href="mailto:noahwkry@gmail.com">Email Noah ↗</a><a className="button alt" href="/resume">Resume ↓</a><a className="button alt" href="https://www.linkedin.com/in/noah-krynicki-48513b312/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></section>
-    <footer className="footer shell"><strong>NK</strong><span>© 2026 Noah Krynicki</span><span><a href="/privacy">Privacy</a> · <a href="https://github.com/thacanadian">GitHub</a> · <a href="#top">Back to top ↑</a></span></footer>
-    <div className="mobileCta"><a href="#work">Work ↓</a><a href="mailto:noahwkry@gmail.com">Email ↗</a></div>
-  </main>;
-}
+import Shell, {ContactLinks} from './PortfolioShell';
+import {more} from './project-data';
+const receipts=['24+ employees trained at Andy’s','50+ employees trained at Raising Cane’s','20+ FormForge beta testers','2,000+ business leads sourced with LeadsAI','3 LeadsAI users','2 Apex jobs','20% net profit growth, Oct 2025–Oct 2026, in partnership with the GM'];
+export default function Home(){return <Shell>
+<header className="intro"><p className="label">Operations experience. Personal software projects.</p><h1>I work with the people, processes, and tools that keep a business running.</h1><p className="lede">I’m Noah, a manager at Andy’s Frozen Custard in Fort Worth and the founder of Apex Aircraft Care. I build software to help with the work, then test and troubleshoot it myself.</p><p>I’m looking for implementation, product operations, and technical customer success roles. Restaurant and hospitality technology is a particular interest.</p><a className="button" href="#work">Selected work ↓</a></header>
+<section aria-labelledby="path"><h2 id="path">How I got here</h2><ol className="career"><li><span>Age 8</span><p>Started with Minecraft coding and mod packs, followed by small games using Blender, JavaScript, and HTML.</p></li><li><span>Oct 2024</span><p>Joined Raising Cane’s; trained and onboarded 50+ employees during my time there.</p></li><li><span>Apr 2025</span><p>Joined Andy’s. Promoted from Associate to Manager about three or four months later.</p></li><li><span>Jun 2026</span><p>Started Apex Aircraft Care. Built prospecting and internal tools around the business.</p></li><li><span>May 2027 · planned</span><p>Plan to start Business Administration at WGU, with expected completion in August 2028.</p></li></ol></section>
+<section id="work"><p className="label">Selected work</p><h2>Business problems, then the tools.</h2>
+<article className="feature apex"><span className="status">Live</span><h3>Apex Aircraft Care</h3><p className="lede">Starting the company meant building the process, too.</p><p>I launched a mobile aircraft detailing business in DFW. Keeping track of leads and small details became too much for my head or a spreadsheet. I built AeroDetail OS as an internal CRM, quoting, and job-planning tool.</p><p className="label">Early outreach results · about 200 touches</p><ol className="funnel">{[['~200','Touches'],['~25','Replies'],['10','Calls'],['5','Meetings'],['2','Quotes'],['2','Jobs']].map(([n,l])=><li key={l}><strong>{n}</strong><span>{l}</span></li>)}</ol><figure><img src="/projects/aero-dashboard.webp" alt="AeroDetail OS internal operations dashboard" width="1440" height="900" loading="lazy"/><figcaption>AeroDetail OS dashboard. Confirmed by me as representative of the tool.</figcaption></figure><a href="/projects#apex-aircraft-care">How I organized the business →</a></article>
+<article className="feature leads"><div><span className="status">Prototype</span><h3>LeadsAI</h3><p className="lede">Finding prospects for Apex—and other ideas.</p></div><div><p>I wanted a way to find leads for whatever I was working on. I built a prospecting and outreach app using search APIs, account research, and Gmail OAuth.</p><p>It has sourced <strong>2,000+ leads</strong> with contact emails and addresses and has been used by <strong>3 users</strong>.</p><p>Next, I want to host the Ollama model on a server so other people can use it more easily. That’s a plan, not a currently available service.</p><a href="/projects#leadsai">Read about LeadsAI →</a></div></article>
+<article className="feature"><span className="status">In beta</span><h3>FormForge</h3><p className="lede">Workouts, nutrition, and a weekly check-in in one app.</p><p className="needs">I built a fitness app to combine workout plans, calorie tracking, and nutrition planning. Weekly check-ins ask how the previous week went, how the user feels, and what to focus on next. 20+ beta testers used this version.</p><a href="/projects#formforge">See what’s confirmed →</a></article>
+<article className="feature compact"><span className="status">In development</span><h3>CASPER</h3><p>I’m building a personal AI assistant that connects to the tools I use. I’ve personally tested sending Gmail messages, creating documents, and adding items to Monday CRM. GitHub integration is still being tested; recall across chats needs work.</p><a href="/projects#casper">My integration work →</a></article></section>
+<section id="experience"><h2>Experience</h2><article className="job"><p className="label">Apr 2025–present</p><h3>Andy’s Frozen Custard</h3><p>Manager · promoted from Associate</p><p>I train teammates, standardize procedures, resolve customer escalations, and serve as Manager on Duty on my assigned shifts. Our 22–30 person team serves 400–600 customers daily.</p><ul><li>Trained 24+ employees, including 3 managers-in-training and 2 assistant general managers.</li><li>Support $25K–$35K in weekly sales and oversee $1K in daily till controls.</li><li>Achieved 20% year-over-year net profit growth from October 2025 to October 2026 in partnership with the GM, through labor savings and waste control.</li><li>Maintain a near-20% labor-to-sales ratio and about 20 labor hours under budget; supported 15% year-over-year sales growth.</li></ul><p className="needs">[NEEDS NOAH: one specific training improvement and one operating problem solved. Deferred for now.]</p></article>
+<article className="job"><p className="label">Jun 2026–present</p><h3>Apex Aircraft Care · Founder</h3><p>I researched aviation accounts and managed outreach in monday.com CRM. I built the website, pricing, operating procedures, and client communication workflows for a mobile detailing venture.</p></article><article className="job"><p className="label">Oct 2024–Feb 2026</p><h3>Raising Cane’s · Trainer</h3><p>I trained and onboarded 50+ employees across service and kitchen, earned recognition among top performers, and resolved customer and team issues.</p></article><article className="job"><p className="label">Volunteer</p><h3>Church AV and technology support</h3><p>I troubleshoot audio, projection, hardware, and connectivity during live events under time pressure.</p></article></section>
+<section><h2>Education</h2><p>WGU · B.S. Business Administration (Business Management) · planned start May 2027; expected completion August 2028.</p><p>Business Management coursework at Liberty University; associate degree not awarded.</p><p>Harvard CS50 coursework · High school diploma, 2026 (dual enrollment).</p></section>
+<section id="receipts"><h2>Receipts</h2><p>These figures come from my résumé. Supporting artifacts have not been published here yet.</p><div className="tableWrap"><table><thead><tr><th>Claim</th><th>Evidence</th><th>Status</th></tr></thead><tbody>{receipts.map(x=><tr key={x}><th scope="row">{x}</th><td>[NEEDS NOAH: shareable supporting record or reference.]</td><td>Self-reported</td></tr>)}</tbody></table></div></section>
+<section id="about"><h2>A little more about me</h2><div className="about"><img src="/noah-krynicki.webp" alt="Noah Krynicki wearing a navy suit outdoors" width="400" height="400" loading="lazy"/><div><p>I started making things on a computer when I was eight. Minecraft mods led to small games, and later to tools I could use in a business.</p><p>I chose aviation because I saw an underserved opportunity in aircraft care. Starting Apex gave my software projects a practical purpose: finding prospects and keeping track of the work.</p><p>I’m competitive. I want to make what I build better, and I’m willing to work through the setup, testing, and troubleshooting that takes.</p></div></div></section>
+<section><h2>More projects</h2><ul className="other">{more.map(([n,d,s,u])=><li key={n}><a href={u}>{n} ↗</a><span>{d}{n==='AeroOps'?' · Private repository':''}</span><small>{s}</small></li>)}</ul><a href="/projects">Full project archive →</a></section>
+<section className="currently"><h2>Currently</h2><p>Working on CASPER and looking for my next role in implementation, product operations, or technical customer success.</p><p className="label">Last updated December 8, 2026</p></section>
+<section id="contact"><h2>Let’s talk about your team.</h2><p>I’m based in Fort Worth and open to local, hybrid, and remote roles.</p><ContactLinks/></section>
+</Shell>}

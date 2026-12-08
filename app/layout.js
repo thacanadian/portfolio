@@ -1,8 +1,8 @@
 import "./globals.css";
-import "lenis/dist/lenis.css";
-import "./motion.css";
-import "./launch.css";
-import SmoothMotion from "./SmoothMotion";
+
+
+
+
 import Analytics from "./Analytics";
 
 const siteUrl = "https://noahkrynicki-portfolio.vercel.app";
@@ -17,16 +17,6 @@ export const metadata = {
     "Noah Krynicki is a Fort Worth-based manager and software builder pursuing implementation, product operations, and technical customer success roles.",
   authors: [{ name: "Noah Krynicki" }],
   creator: "Noah Krynicki",
-  keywords: [
-    "Noah Krynicki",
-    "implementation",
-    "product operations",
-    "technical customer success",
-    "software portfolio",
-    "Fort Worth",
-    "DFW",
-    "operations",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
     title: "Noah Krynicki | Implementation, Product Operations & Customer Success",
@@ -76,7 +66,7 @@ export default function RootLayout({ children }) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-        <SmoothMotion />
+
         <Analytics />
         {children}
       </body>
