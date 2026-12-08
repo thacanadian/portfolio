@@ -1,12 +1,18 @@
 # Needs your input
 
-## Visible placeholders
-- Andy’s: one concrete training improvement and one operating/customer problem solved. Deferred at your request.
-- Apex/AeroDetail OS: who uses the tool, whether it supported the two completed jobs, which features work today, a second implementation decision, what you left out, and the next improvement.
-- LeadsAI: two decisions/tradeoffs, desktop/mobile availability, and confirmation of Prototype versus In beta. A supporting lead export or usage record.
-- FormForge: complexity introduced by combining tracking/planning, another decision, a specific change from beta feedback, the next improvement, tester evidence, and confirmation of a current screenshot.
-- CASPER: short recording showing one working Gmail/document/Monday workflow.
-- Receipts evidence: a shareable record or reference for each of 24+ Andy’s trainees, 50+ Cane’s trainees, 20+ FormForge beta testers, 2,000+ LeadsAI leads, 3 LeadsAI users, 2 Apex jobs, and 20% net profit growth in partnership with the GM.
+## Current status
+No remaining blocking questions or visible interview placeholders. Noah asked to publish using the supplied facts and retain metrics as self-reported résumé claims.
+
+## Optional follow-ups, deferred
+- Andy’s training and problem-solving anecdotes.
+- Additional AeroDetail implementation decisions and next steps, skipped at Noah’s request.
+- Specific FormForge navigation fixes and future priorities; reported issues are described without claiming they were resolved.
+- Screenshots/demos and public metric evidence are deferred. No additional evidence requested now.
+
+## Latest confirmations
+- AeroDetail OS: Noah is the sole user; CRM, quoting, scheduling, and job tracking work and supported both completed Apex jobs.
+- LeadsAI: unfinished working beta used by three users; Windows and phones tested, Mac untested. Main challenge: connecting Ollama to web search.
+- FormForge: beta feedback included navigation traps and small UI issues. AI development focused on acknowledging uncertainty and supporting recommendations with articles. No claim that it never makes errors.
 
 ## Optional assets, deferred
 Current LeadsAI and FormForge screenshots; one short demo. Suit photo retained and locally hosted. AeroDetail dashboard confirmed and used. No fabricated screenshots or demo.
