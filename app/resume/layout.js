@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Resume — Noah Krynicki",
-  description: "Resume for Noah Krynicki: product builder, technical operator, manager, and founder based in Fort Worth / DFW.",
+  description: "Resume for Noah Krynicki, pursuing implementation, product operations, and technical customer success roles in Fort Worth / DFW and remotely.",
 };
 
 export default function ResumeLayout({ children }) {
