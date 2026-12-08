@@ -10,28 +10,27 @@ const siteUrl = "https://noahkrynicki-portfolio.vercel.app";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Noah Krynicki — Product, Technical Operations & Business Systems",
+    default: "Noah Krynicki | Implementation, Product Operations & Customer Success",
     template: "%s — Noah Krynicki",
   },
   description:
-    "Portfolio of Noah Krynicki, a Fort Worth / DFW product builder and technical operator creating software, business systems, customer workflows, and zero-to-one ventures.",
+    "Noah Krynicki is a Fort Worth-based manager and software builder pursuing implementation, product operations, and technical customer success roles.",
   authors: [{ name: "Noah Krynicki" }],
   creator: "Noah Krynicki",
   keywords: [
     "Noah Krynicki",
-    "product builder",
-    "technical operations",
-    "business systems",
+    "implementation",
+    "product operations",
+    "technical customer success",
     "software portfolio",
     "Fort Worth",
     "DFW",
-    "implementation",
     "operations",
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Noah Krynicki — Product, Technical Operations & Business Systems",
-    description: "Software, operating systems, and customer-focused workflows built from zero to one.",
+    title: "Noah Krynicki | Implementation, Product Operations & Customer Success",
+    description: "A Fort Worth manager and software builder pursuing implementation, product operations, and technical customer success roles.",
     type: "website",
     url: siteUrl,
     siteName: "Noah Krynicki",
@@ -39,8 +38,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Noah Krynicki — Product, Technical Operations & Business Systems",
-    description: "Software, operating systems, and customer-focused workflows built from zero to one.",
+    title: "Noah Krynicki | Implementation, Product Operations & Customer Success",
+    description: "A Fort Worth manager and software builder pursuing implementation, product operations, and technical customer success roles.",
   },
 };
 
@@ -49,8 +48,7 @@ const personSchema = {
   "@type": "Person",
   name: "Noah Krynicki",
   url: siteUrl,
-  image: "https://avatars.githubusercontent.com/u/146765811?v=4",
-  jobTitle: "Product Builder and Technical Operator",
+  jobTitle: "Manager pursuing implementation, product operations, and technical customer success",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Fort Worth",
