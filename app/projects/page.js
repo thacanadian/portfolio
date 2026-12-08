@@ -1,24 +1,73 @@
 "use client";
-import {useEffect,useState} from "react";
+import { useEffect, useState } from "react";
 
-const groups=[
-{id:"formforge",name:"FormForge",type:"Product / Fitness OS",cover:"/projects/formforge-cover.webp",problem:"Fitness tools usually split training, nutrition, recovery, and coaching into separate products with separate data.",build:"Designed a local-first operating system that combines training, nutrition, recovery, configurable coaching influences, AI assistance, authentication, backups, and progress tracking.",proof:"Private beta with 20+ testers, real interface flows, automated testing, and public-safe source/documentation.",gh:"https://github.com/thacanadian/Formforge",shots:[["Dashboard","/projects/formforge-dashboard.webp"]]},
-{id:"cinepulse",name:"CinePulse",type:"Product / Recommender",cover:"/projects/cinepulse-cover.webp",problem:"Most movie discovery tools over-index on generic popularity or a single rating instead of learning how a person’s taste changes by mood and context.",build:"Built adaptive taste profiles using ratings, reactions, watch history, genres, moods, recency, similarity scoring, and diversity reranking.",proof:"Functional recommendation prototype with persistent local profiles and a public GitHub project.",gh:"https://github.com/thacanadian/cinepulse"},
-{id:"leadsai",name:"LeadsAI",type:"Product / Sales Workspace",cover:"/projects/leadsai-cover.webp",problem:"Small teams bounce between lead databases, spreadsheets, research tabs, outreach tools, and pipeline boards just to start one conversation.",build:"Combined discovery, qualification, business research, pipeline movement, personalized outreach, APIs, automation, and web scraping in one focused desktop workspace.",proof:"Working desktop interface with lead finder, pipeline, and outreach flows plus public-safe documentation.",gh:"https://github.com/thacanadian/LeadsAI",shots:[["Lead Finder","/projects/leads-finder.webp"]]},
-{id:"aeroops",name:"AeroOps",type:"Software / Aviation Operations",cover:"/projects/aeroops-cover.webp",problem:"Aviation operations become difficult to reason about when schedules, aircraft status, maintenance, crews, reporting, and authenticated workflows live in disconnected systems.",build:"Building a production-style aviation operations platform around authenticated services, fleet visibility, scheduling, maintenance workflows, reporting, API documentation, testing, and maintainable operational data.",proof:"Active development project. Source is intentionally private while the architecture and product direction are still evolving.",privateRepo:true},
-{id:"lessonloop",name:"LessonLoop",type:"Product / Education Workflow",cover:"/projects/lessonloop-cover.webp",problem:"After a lesson, useful context often disappears between teacher, student, and parent, leaving progress and next steps unclear.",build:"Designed a mobile-first recap workflow that lets teachers quickly summarize lessons while students and parents see progress, wins, and focus areas in one place.",proof:"Product/MVP concept with a complete interaction model and interface direction; presented as a prototype rather than a launched school platform."},
-{id:"aerodetail-os",name:"AeroDetail OS",type:"Software / Operations",problem:"Launching a service business creates fragmented operational work: prospecting, quotes, jobs, QC, client records, safety checks, and launch readiness all drift into separate tools.",build:"Created a dedicated aviation-service operating system covering CRM, quoting, launch readiness, sales playbooks, jobs, QC, client records, and secure operational workflows.",proof:"Real internal interface used to structure Apex Aircraft Care’s launch and operating process.",gh:"https://github.com/thacanadian/AeroDetail-OS",shots:[["Dashboard","/projects/aero-dashboard.webp"]]},
-{id:"neon-city",name:"Neon City",type:"Game / Systems Prototype",problem:"I wanted to test how many open-world systems could coexist in a browser without hiding behind a large engine or premade template.",build:"Built driving, police heat, weapons, missions, progression, districts, AI behavior, and local saves as a browser-based sandbox.",proof:"Playable prototype with public project source and systems documentation.",gh:"https://github.com/thacanadian/Neon-City"},
-{id:"slice-to-fit",name:"Slice-to-Fit",type:"Game / Mobile Prototype",problem:"The design challenge was making a one-touch slicing mechanic understandable, replayable, and usable on mobile screens.",build:"Implemented fit checks, power-ups, progression, limited attempts, physics-style interactions, and touch controls.",proof:"Playable browser prototype with public source.",gh:"https://github.com/thacanadian/Slice-to-Fit"},
-{id:"gravity-shift",name:"Gravity Shift",type:"Game / Physics Puzzle",problem:"The goal was to make gravity itself the core puzzle control instead of another movement mechanic.",build:"Created directional-gravity chambers, star ratings, responsive controls, physics interactions, and local progression.",proof:"Playable compact browser game with eight puzzle chambers and public source.",gh:"https://github.com/thacanadian/gravity-shift-game"},
-{id:"apex-aircraft-care",name:"Apex Aircraft Care",type:"Venture / Founder Case Study",cover:"/projects/apex-cover.webp",problem:"Start an aviation-service company without pretending to have experience, demand, or operating maturity before those things are earned.",build:"Built positioning, pricing, prospecting, CRM, automation, service design, safety research, SOPs, launch gates, and internal operating systems around an interior-first DFW strategy.",proof:"A real venture with outreach systems, prospect conversations, operating documents, and software built before scaling service claims.",gh:"https://github.com/thacanadian/Apex-Aircraft-Care"},
-{id:"minecraft-systems",name:"Minecraft Systems",type:"Java / Mod Development",problem:"Use a familiar game as a sandbox for unusual simulation and persistence systems.",build:"Java Edition Fabric and Spigot/Paper work including block-aware acoustic echo and echolocation mechanics, persistent world-history and reclaimed-ruins systems, and playable in-game guitar mechanics.",proof:"Multiple custom Java systems built and tested in-game."},
-{id:"startup-web",name:"Startup Web Development",type:"Independent / Client-style Work",problem:"Early-stage ventures often need a useful site and deployment help before they have a dedicated technical team.",build:"Project-based support covering website code, interface design, analytics, SEO, API integrations, deployment support, and maintenance.",proof:"Hands-on support across 2–3 real early-stage startup ventures without publishing private client material."},
-{id:"tech-support",name:"Technical Production & IT Support",type:"Infrastructure / Live Systems",problem:"Live environments fail in messy, cross-system ways where the person troubleshooting rarely gets a clean error message.",build:"Worked across AV routing, servers, presentation systems, POS/payment hardware, printers, connectivity, routers, displays, accounts, software configuration, and end-user support.",proof:"Repeated real-world troubleshooting in workplace and volunteer live-production environments."}
+const cases = [
+  {
+    id: "leadsai", name: "LeadsAI", category: "Small-business workflow", status: "Prototype",
+    problem: "[TODO: describe the specific prospecting or outreach friction you observed, and where you observed it.]",
+    role: "I designed and built LeadsAI as an independent software project.",
+    build: "A cross-platform lead discovery and outreach workspace. The existing project includes a lead finder and sales-pipeline flows.",
+    decisions: "[TODO: describe one real design or technical decision and the tradeoff you considered.]",
+    users: "[TODO: say who has tried it, or confirm it has not been used by external users.]",
+    image: "/projects/leads-finder.webp", alt: "LeadsAI lead finder interface", caption: "Lead Finder · prospect discovery screen",
+    links: [["GitHub", "https://github.com/thacanadian/LeadsAI"]],
+  },
+  {
+    id: "apex-aircraft-care", name: "Apex Aircraft Care + AeroDetail OS", category: "Aviation operations", status: "In development",
+    problem: "[TODO: explain the real operational problem you encountered while preparing Apex Aircraft Care and how you noticed it.]",
+    role: "I started Apex Aircraft Care and built AeroDetail OS as internal software for the company.",
+    build: "Apex is the aircraft appearance company. AeroDetail OS is its internal tool for CRM, quoting, jobs, client records, and sales workflows.",
+    decisions: "[TODO: describe one choice you made about what to build into AeroDetail OS and what you left out.]",
+    users: "[TODO: clarify who has used AeroDetail OS and whether it supports live customer work.]",
+    image: "/projects/aero-dashboard.webp", alt: "AeroDetail OS dashboard interface", caption: "AeroDetail OS · internal operations dashboard",
+    links: [["Apex details", "https://github.com/thacanadian/Apex-Aircraft-Care"], ["AeroDetail OS repository", "https://github.com/thacanadian/AeroDetail-OS"]],
+  },
+  {
+    id: "formforge", name: "FormForge", category: "Product validation", status: "In beta",
+    problem: "[TODO: describe what fitness or training problem led you to build FormForge, based on your own experience or user conversations.]",
+    role: "I built and continue to develop FormForge.",
+    build: "A fitness app spanning training, nutrition, recovery, progress, backups, and AI-assisted coaching.",
+    decisions: "[TODO: describe a product change made in response to a specific piece of beta feedback.]",
+    users: "A private beta has 20+ testers.",
+    image: "/projects/formforge-dashboard.webp", alt: "FormForge fitness dashboard interface", caption: "FormForge · dashboard screen",
+    links: [["GitHub", "https://github.com/thacanadian/Formforge"]],
+  },
 ];
 
-export default function Projects(){
- const[light,setLight]=useState(null);
- useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("visible")),{threshold:.08});document.querySelectorAll(".reveal").forEach(e=>io.observe(e));return()=>io.disconnect()},[]);
- return <main className="galleryPage"><nav className="galleryNav"><div className="shell"><a href="/">← Noah Krynicki</a><a href="/resume">Resume ↗</a></div></nav><header className="galleryHero shell"><div className="breadcrumb"><a href="/">Home</a> / Projects</div><span className="no">PROJECT ARCHIVE / 13 BUILDS & SYSTEMS</span><h1>Inside the<br/><em>work.</em></h1><p>Not just thumbnails. Each section explains the problem, what I built, what is real today, and where the public-safe proof lives.</p><div className="galleryIndex">{groups.map(g=><a key={g.id} href={`#${g.id}`}>{g.name}</a>)}</div></header><div className="shell">{groups.map(g=><section id={g.id} className="projectDetail" key={g.id}><div className="detailHead reveal"><div><span>{g.type}</span><h2>{g.name}</h2></div><div className="caseCopy"><div className="caseLine"><b>Problem</b><p>{g.problem}</p></div><div className="caseLine"><b>Build</b><p>{g.build}</p></div><div className="caseLine"><b>Proof</b><p>{g.proof}</p></div>{g.gh&&<a className="goldLink" href={g.gh} target="_blank" rel="noreferrer">GitHub ↗</a>}{g.privateRepo&&<span className="privateRepo">Private repository · details available on request</span>}</div></div>{g.cover&&<div className="detailCover reveal"><img src={g.cover} alt={`${g.name} project cover artwork`}/><span className="detailCoverBadge">PROJECT COVER / ART DIRECTION</span></div>}{g.shots?<div className="shotGrid">{g.shots.map(([cap,src])=><figure className="shot reveal" key={src}><button onClick={()=>setLight(src)} aria-label={`Expand ${g.name} ${cap} screenshot`}><img src={src} alt={`${g.name} ${cap} real product interface screenshot`}/></button><figcaption>{cap} · real interface</figcaption></figure>)}</div>:!g.cover&&<div className="placeholder reveal"><span>PROJECT / EXPERIENCE ARCHIVE</span><h3>{g.name}</h3><p>{g.gh?"Public source or project documentation is linked above. A real gameplay capture can replace this panel without changing the case study.":"Supporting details are summarized here without publishing private client, employer, or infrastructure information."}</p></div>}</section>)}</div>{light&&<div className="lightbox" onClick={()=>setLight(null)}><button aria-label="Close image">×</button><img src={light} alt="Expanded real project screenshot"/></div>}</main>
+const more = [
+  ["CinePulse", "Adaptive movie discovery prototype", "Prototype", "https://github.com/thacanadian/cinepulse"],
+  ["LessonLoop", "Mobile-first lesson recap concept", "Prototype", null],
+  ["AeroOps", "Aviation operations platform in development", "Private", null],
+  ["Neon City", "Browser-based open-world game experiment", "Prototype", "https://github.com/thacanadian/Neon-City"],
+  ["Slice-to-Fit", "Browser game built around a slicing mechanic", "Prototype", "https://github.com/thacanadian/Slice-to-Fit"],
+  ["Gravity Shift", "Physics puzzle game with directional gravity", "Prototype", "https://github.com/thacanadian/gravity-shift-game"],
+  ["Minecraft Systems", "Java mod and plugin experiments", "Prototype", null],
+];
+
+export default function Projects() {
+  const [lightbox, setLightbox] = useState(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible")), { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  return <main className="galleryPage">
+    <nav className="galleryNav"><div className="shell"><a href="/">← Noah Krynicki</a><a href="/resume">Resume ↗</a></div></nav>
+    <header className="galleryHero shell"><div className="breadcrumb"><a href="/">Home</a> / Projects</div><span className="no">PROJECT ARCHIVE</span><h1>Selected work<br /><em>and experiments.</em></h1><p>Three projects connect business workflows, aviation operations, and product development. The rest of the archive is below.</p><div className="galleryIndex">{cases.map((project) => <a key={project.id} href={`#${project.id}`}>{project.name}</a>)}</div></header>
+    <div className="shell">
+      {cases.map((project) => <section id={project.id} className="projectDetail caseStudy" key={project.id}>
+        <div className="detailHead reveal"><div><span>{project.category} · {project.status}</span><h2>{project.name}</h2></div><div className="caseCopy">
+          <div className="caseLine"><b>Problem</b><p>{project.problem}</p></div>
+          <div className="caseLine"><b>My role</b><p>{project.role}</p></div>
+          <div className="caseLine"><b>What I built</b><p>{project.build}</p></div>
+          <div className="caseLine"><b>Decision</b><p>{project.decisions}</p></div>
+          <div className="caseLine"><b>Who used it</b><p>{project.users}</p></div>
+          <div className="storyLinks">{project.links.map(([label, url]) => <a className="goldLink" href={url} key={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+        </div></div>
+        <figure className="shot reveal"><button onClick={() => setLightbox(project.image)} aria-label={`Expand ${project.name} screenshot`}><img src={project.image} alt={project.alt} /></button><figcaption>{project.caption}</figcaption></figure>
+      </section>)}
+      <section id="more-projects" className="moreArchive"><div className="detailHead"><div><span>OTHER BUILDS</span><h2>More projects</h2></div><p>Smaller experiments and prototypes, collected in one place.</p></div><ul>{more.map(([name, description, status, url]) => <li key={name}><div><h3>{name}</h3><p>{description}</p></div><span>{status}</span>{url && <a href={url} target="_blank" rel="noreferrer" aria-label={`${name} on GitHub`}>GitHub ↗</a>}</li>)}</ul></section>
+    </div>
+    {lightbox && <div className="lightbox" onClick={() => setLightbox(null)}><button aria-label="Close image">×</button><img src={lightbox} alt="Expanded project interface screenshot" /></div>}
+  </main>;
 }
