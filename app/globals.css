@@ -15,6 +15,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .featuredMedia{margin:0;min-width:0}
 .featuredMedia img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid rgba(120,168,194,.22);background:#111b23}
 .featuredMedia p{margin:10px 0 0;color:#81919c;font-size:10px;letter-spacing:.04em}
+.featuredMediaMissing{min-height:240px;display:grid;align-content:center}
+.mediaTodo,.projectMediaTodo{min-height:240px;display:grid;place-items:center;text-align:center;padding:32px;border:1px solid rgba(120,168,194,.22);background:linear-gradient(145deg,#18242d,#111920);color:#9AA8B3;font-size:12px;line-height:1.7}
+.featuredFormforge .mediaTodo{min-height:220px}
+.projectMediaTodo{max-width:920px;margin:0 auto}
 .featuredCopy{max-width:570px}
 .storyEyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#C89A52}
 .featuredCopy h3{font:400 clamp(34px,4vw,54px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:14px 0}
