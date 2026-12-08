@@ -48,6 +48,7 @@ const personSchema = {
   "@type": "Person",
   name: "Noah Krynicki",
   url: siteUrl,
+  image: `${siteUrl}/noah-krynicki.webp`,
   jobTitle: "Manager pursuing implementation, product operations, and technical customer success",
   address: {
     "@type": "PostalAddress",
