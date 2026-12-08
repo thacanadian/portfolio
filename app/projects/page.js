@@ -36,12 +36,12 @@ const cases = [
 
 const more = [
   ["CinePulse", "Adaptive movie discovery prototype", "Prototype", "https://github.com/thacanadian/cinepulse"],
-  ["LessonLoop", "Mobile-first lesson recap concept", "Prototype", null],
-  ["AeroOps", "Aviation operations platform in development", "Private", null],
+  ["LessonLoop", "Mobile-first lesson recap concept", "Prototype", "mailto:noahwkry@gmail.com?subject=LessonLoop%20prototype", "Details on request"],
+  ["AeroOps", "Aviation operations platform in development", "Private", "https://github.com/thacanadian/aeroops-control", "Private repository"],
   ["Neon City", "Browser-based open-world game experiment", "Prototype", "https://github.com/thacanadian/Neon-City"],
   ["Slice-to-Fit", "Browser game built around a slicing mechanic", "Prototype", "https://github.com/thacanadian/Slice-to-Fit"],
   ["Gravity Shift", "Physics puzzle game with directional gravity", "Prototype", "https://github.com/thacanadian/gravity-shift-game"],
-  ["Minecraft Systems", "Java mod and plugin experiments", "Prototype", null],
+  ["Minecraft Systems", "Java mod and plugin experiments", "Prototype", "mailto:noahwkry@gmail.com?subject=Minecraft%20Systems%20projects", "Details on request"],
   ["Casper", "Privacy-focused AI assistant in development", "In development", "https://github.com/thacanadian/casper"],
 ];
 
@@ -67,7 +67,7 @@ export default function Projects() {
         </div></div>
         {project.image ? <figure className="shot reveal"><button onClick={() => setLightbox(project.image)} aria-label={`Expand ${project.name} screenshot`}><img src={project.image} alt={project.alt} /></button><figcaption>{project.caption}</figcaption></figure> : <div className="projectMediaTodo reveal">{project.caption}</div>}
       </section>)}
-      <section id="more-projects" className="moreArchive"><div className="detailHead"><div><span>OTHER BUILDS</span><h2>More projects</h2></div><p>Smaller experiments and prototypes, collected in one place.</p></div><ul>{more.map(([name, description, status, url]) => <li key={name}><div><h3>{name}</h3><p>{description}</p></div><span>{status}</span>{url && <a href={url} target="_blank" rel="noreferrer" aria-label={`${name} on GitHub`}>GitHub ↗</a>}</li>)}</ul></section>
+      <section id="more-projects" className="moreArchive"><div className="detailHead"><div><span>OTHER BUILDS</span><h2>More projects</h2></div><p>Smaller experiments and prototypes, collected in one place.</p></div><ul>{more.map(([name, description, status, url, linkLabel]) => <li key={name}><div><h3>{name}</h3><p>{description}</p></div><span>{status}</span><a href={url} target={url.startsWith("mailto:") ? undefined : "_blank"} rel={url.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={`${linkLabel || "GitHub"} for ${name}`}>{linkLabel || "GitHub"} ↗</a></li>)}</ul></section>
     </div>
     {lightbox && <div className="lightbox" onClick={() => setLightbox(null)}><button aria-label="Close image">×</button><img src={lightbox} alt="Expanded project interface screenshot" /></div>}
   </main>;
