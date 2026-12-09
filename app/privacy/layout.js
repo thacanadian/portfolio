@@ -1,5 +1,6 @@
 export const metadata = {
-  title: "Privacy — Noah Krynicki",
+  title: "Privacy",
+  alternates: { canonical: "/privacy" },
   description: "Privacy information for Noah Krynicki's portfolio website.",
 };
 
