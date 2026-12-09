@@ -1,4 +1,4 @@
-export const metadata = { title: "Page not found — Noah Krynicki" };
+export const metadata = { title: "Page not found | Noah Krynicki" };
 
 export default function NotFound() {
   return (

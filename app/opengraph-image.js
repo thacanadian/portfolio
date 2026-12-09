@@ -14,7 +14,7 @@ export default function Image() {
           <div style={{fontFamily:"Georgia",fontSize:82,lineHeight:1.02}}>Noah Krynicki</div>
           <div style={{fontSize:38,color:"#d8d3c7"}}>Software · AI · Fintech</div>
         </div>
-        <div style={{fontSize:22,color:"#9ba0a2",letterSpacing:2}}>BUILDING TOOLS · CONNECTING APIS · EXPLORING FINANCE</div>
+        <div style={{fontSize:22,color:"#b8c3ba",letterSpacing:2}}>SOFTWARE AND AI DEVELOPMENT · FINANCE INTERESTS</div>
       </div>
     ),
     size

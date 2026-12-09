@@ -5,5 +5,6 @@ export default function sitemap() {
     { url: `${base}/projects`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/resume`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

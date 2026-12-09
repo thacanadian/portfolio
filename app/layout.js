@@ -3,24 +3,22 @@ import "./globals.css";
 
 
 
-import Analytics from "./Analytics";
-
 const siteUrl = "https://noahkrynicki-portfolio.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Noah Krynicki | Software, AI & Fintech",
-    template: "%s — Noah Krynicki",
+    template: "%s | Noah Krynicki",
   },
   description:
-    "Noah Krynicki’s portfolio: software projects, AI integrations, and business operations experience. Pursuing technology and finance roles, with an interest in fintech.",
+    "Noah Krynicki is a Fort Worth manager and software builder interested in software and AI development and fintech, with experience relevant to implementation, product operations, and technical customer success.",
   authors: [{ name: "Noah Krynicki" }],
   creator: "Noah Krynicki",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Noah Krynicki | Software, AI & Fintech",
-    description: "Software, AI integrations, and operations projects from Noah Krynicki. Exploring careers in technology, finance, and fintech.",
+    description: "Software and AI projects, business operations experience, and an interest in fintech from Fort Worth-based builder Noah Krynicki.",
     type: "website",
     url: siteUrl,
     siteName: "Noah Krynicki",
@@ -29,7 +27,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Noah Krynicki | Software, AI & Fintech",
-    description: "Software, AI integrations, and operations projects from Noah Krynicki. Exploring careers in technology, finance, and fintech.",
+    description: "Software and AI projects, business operations experience, and an interest in fintech from Fort Worth-based builder Noah Krynicki.",
   },
 };
 
@@ -39,7 +37,7 @@ const personSchema = {
   name: "Noah Krynicki",
   url: siteUrl,
   image: `${siteUrl}/noah-krynicki.webp`,
-  jobTitle: "Manager",
+  jobTitle: "Manager pursuing implementation, product operations, and technical customer success",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Fort Worth",
@@ -67,7 +65,6 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
 
-        <Analytics />
         {children}
       </body>
     </html>
