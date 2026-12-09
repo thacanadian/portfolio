@@ -10,17 +10,17 @@ const siteUrl = "https://noahkrynicki-portfolio.vercel.app";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Noah Krynicki | Implementation, Product Operations & Customer Success",
+    default: "Noah Krynicki | Software, AI & Fintech",
     template: "%s — Noah Krynicki",
   },
   description:
-    "Noah Krynicki is a Fort Worth-based manager and software builder pursuing implementation, product operations, and technical customer success roles.",
+    "Noah Krynicki’s portfolio: software projects, AI integrations, and business operations experience. Pursuing technology and finance roles, with an interest in fintech.",
   authors: [{ name: "Noah Krynicki" }],
   creator: "Noah Krynicki",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Noah Krynicki | Implementation, Product Operations & Customer Success",
-    description: "A Fort Worth manager and software builder pursuing implementation, product operations, and technical customer success roles.",
+    title: "Noah Krynicki | Software, AI & Fintech",
+    description: "Software, AI integrations, and operations projects from Noah Krynicki. Exploring careers in technology, finance, and fintech.",
     type: "website",
     url: siteUrl,
     siteName: "Noah Krynicki",
@@ -28,8 +28,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Noah Krynicki | Implementation, Product Operations & Customer Success",
-    description: "A Fort Worth manager and software builder pursuing implementation, product operations, and technical customer success roles.",
+    title: "Noah Krynicki | Software, AI & Fintech",
+    description: "Software, AI integrations, and operations projects from Noah Krynicki. Exploring careers in technology, finance, and fintech.",
   },
 };
 
@@ -39,7 +39,7 @@ const personSchema = {
   name: "Noah Krynicki",
   url: siteUrl,
   image: `${siteUrl}/noah-krynicki.webp`,
-  jobTitle: "Manager pursuing implementation, product operations, and technical customer success",
+  jobTitle: "Manager",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Fort Worth",
