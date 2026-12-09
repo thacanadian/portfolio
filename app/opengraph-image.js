@@ -12,9 +12,9 @@ export default function Image() {
         </div>
         <div style={{display:"flex",flexDirection:"column",gap:24}}>
           <div style={{fontFamily:"Georgia",fontSize:82,lineHeight:1.02}}>Noah Krynicki</div>
-          <div style={{fontSize:38,color:"#d8d3c7"}}>Implementation · Product Operations</div>
+          <div style={{fontSize:38,color:"#d8d3c7"}}>Software · AI · Fintech</div>
         </div>
-        <div style={{fontSize:22,color:"#9ba0a2",letterSpacing:2}}>IMPLEMENTATION · PRODUCT OPERATIONS · CUSTOMER SUCCESS</div>
+        <div style={{fontSize:22,color:"#9ba0a2",letterSpacing:2}}>BUILDING TOOLS · CONNECTING APIS · EXPLORING FINANCE</div>
       </div>
     ),
     size
