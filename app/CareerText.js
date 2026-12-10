@@ -11,7 +11,7 @@ export default function CareerText(){
  return <div className="careerText">
  <p className="label">Choose an interest to explore</p>
  <div className="wordChoices" role="group" aria-label="Career interests">
- {interests.map((item,index)=><button key={item.name} type="button" aria-pressed={active===index} aria-controls="career-answer" onClick={()=>setActive(index)}>{item.name}<span aria-hidden="true">↗</span></button>)}
+ {interests.map((item,index)=><button key={item.name} type="button" aria-pressed={active===index} aria-controls="career-answer" onClick={()=>setActive(index)}>{item.name}</button>)}
  </div>
  <div id="career-answer" className="careerAnswer" aria-live="polite" aria-atomic="true">
  <div key={current.name} className="careerAnswerText"><h3>{current.heading}</h3><p>{current.text}</p><a href={current.href}>{current.link} →</a></div>

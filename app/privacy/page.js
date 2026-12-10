@@ -1,7 +1,7 @@
 export default function Privacy() {
   return (
     <main className="legalPage">
-      <nav className="galleryNav"><div className="shell"><a href="/">← Noah Krynicki</a><a href="/projects">Projects ↗</a></div></nav>
+      <nav className="galleryNav"><div className="shell"><a href="/">← Noah Krynicki</a><a href="/projects">Projects</a></div></nav>
       <article className="legalCard shell">
         <span className="label">PRIVACY</span>
         <h1>Privacy</h1>

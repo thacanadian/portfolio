@@ -9,8 +9,8 @@ export default function NotFound() {
         <h1>This route<br/><em>doesn’t exist.</em></h1>
         <p>The good news: the interesting stuff is still one click away.</p>
         <div className="buttons">
-          <a className="button" href="/">Back home ↗</a>
-          <a className="button alt" href="/projects">Explore projects ↗</a>
+          <a className="button" href="/">Back home</a>
+          <a className="button alt" href="/projects">Explore projects</a>
         </div>
       </section>
     </main>
