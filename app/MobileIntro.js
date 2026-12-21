@@ -1,13 +1,16 @@
+import HeroHeadline from './HeroHeadline';
+import HeroProof from './HeroProof';
 export default function MobileIntro() {
   return (
     <header className="mobileIntro">
       <p className="mobileEyebrow"><span aria-hidden="true" /> Implementation · Operations</p>
-      <h1>I turn tools into working workflows.</h1>
-      <p className="mobileLead">I’m Noah, a Fort Worth software builder pursuing technical implementation and customer success.</p>
+      <HeroHeadline/>
+      <p className="mobileLead">I’m Noah, a manager and founder who builds software for real operations. I’m pursuing technical implementation and customer success.</p>
       <div className="mobileIntroActions">
-        <a className="mobilePrimary" href="#work">Explore work <span aria-hidden="true">↘</span></a>
+        <a className="mobilePrimary" href="#work">See the projects <span aria-hidden="true">↘</span></a>
         <a className="mobileSecondary" href="#about">About me <span aria-hidden="true">→</span></a>
       </div>
+      <HeroProof/>
       <div className="mobileBlueprint" aria-hidden="true">
         <div className="blueprintCaption"><span>PROJECT SYSTEMS</span><strong>Build / Test / Improve</strong></div>
         <svg viewBox="0 0 180 112" fill="none" className="blueprintArt">
@@ -18,11 +21,7 @@ export default function MobileIntro() {
           <g fill="#c89a52"><circle cx="87" cy="10" r="3"/><circle cx="157" cy="31" r="2.5"/><circle cx="18" cy="68" r="2.5"/></g>
         </svg>
       </div>
-      <div className="mobileProof" aria-label="Project highlights">
-        <div><strong>20+</strong><span>FormForge testers</span></div>
-        <div><strong>2,000+</strong><span>Leads sourced</span></div>
-        <div><strong>2</strong><span>Apex jobs</span></div>
-      </div>
+
     </header>
   );
 }

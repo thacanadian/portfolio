@@ -10,7 +10,7 @@ export default function ProjectHighlights() {
     <div className="proofGridCards">
       {proof.map(p=>{
         const study=cases.find(c=>c.id===p.id);
-        return <article key={p.id} className="proofCard">
+        return <article key={p.id} id={p.id} className="proofCard">
           {p.image && <div className="proofImage"><img src={p.image} alt={p.alt} loading="lazy" width="720" height="382"/></div>}
           <div className="proofCardBody">
             <span className="status">{p.status}</span>
