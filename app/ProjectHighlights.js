@@ -1,20 +1,39 @@
 import {proof} from './ProjectProof';
+import {cases} from './CaseStudies';
+import ProjectWalkthrough from './ProjectWalkthrough';
+
 export default function ProjectHighlights() {
   return <section id="work" className="proofSection">
     <p className="label">Selected work</p>
     <h2>Tools built around real workflows.</h2>
+    <p>Open any project to explore the decisions and workflow right here.</p>
     <div className="proofGridCards">
-      {proof.map(p=><article key={p.id} className="proofCard">
-        {p.image && <a className="proofImage" href={'/projects#'+p.id} aria-label={'Explore '+p.name}><img src={p.image} alt={p.alt} loading="lazy" width="720" height="382"/></a>}
-        <div className="proofCardBody">
-          <span className="status">{p.status}</span>
-          <h3>{p.name}</h3>
-          <p className="proofOutcome">{p.outcome}</p>
-          <p><strong>Technical choice</strong> · {p.choice}</p>
-          <a className="proofLink" href={'/projects#'+p.id}>Explore workflow and evidence <span aria-hidden="true">→</span></a>
-        </div>
-      </article>)}
+      {proof.map(p=>{
+        const study=cases.find(c=>c.id===p.id);
+        return <article key={p.id} className="proofCard">
+          {p.image && <div className="proofImage"><img src={p.image} alt={p.alt} loading="lazy" width="720" height="382"/></div>}
+          <div className="proofCardBody">
+            <span className="status">{p.status}</span>
+            <h3>{p.name}</h3>
+            <p className="proofOutcome">{p.outcome}</p>
+            <p><strong>Technical choice</strong> · {p.choice}</p>
+            <details className="projectFold">
+              <summary><span>Project details</span><span className="foldIcon" aria-hidden="true"/></summary>
+              <div className="foldContent">
+                <h4>The problem</h4><p>{study.problem}</p>
+                <h4>My role</h4><p>{study.role}</p>
+                <h4>What I built</h4><p>{study.build}</p>
+                <h4>Implementation</h4><p>{study.decisions}</p>
+                <ProjectWalkthrough name={p.name} steps={p.steps}/>
+                <h4>Testing and limits</h4><p>{study.real}</p>
+                {study.next && <><h4>Next step</h4><p>{study.next}</p></>}
+                <a className="foldRepo" href={p.repo}>View repository <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
+          </div>
+        </article>;
+      })}
     </div>
-    <p className="evidenceNote">Outcomes and usage counts are self-reported. Each case study links to its repository and explains what has been tested.</p>
+    <p className="evidenceNote">Outcomes and usage counts are self-reported. Open a project for testing details and limitations.</p>
   </section>;
 }

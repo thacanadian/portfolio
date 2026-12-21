@@ -5,7 +5,7 @@ import ProjectHighlights from './ProjectHighlights';
 import {more} from './project-data';
 export default function Home(){return <Shell>
 <MobileIntro/>
-<header className="intro desktopIntro"><p className="label">Technical implementation · Product operations</p><h1>I turn complex tools into working business workflows.</h1><p className="lede">I’m Noah, a manager at Andy’s Frozen Custard in Fort Worth and the founder of Apex Aircraft Care. I build software to help with the work, then test and troubleshoot it myself.</p><p>I’m pursuing technical implementation and customer success roles, with a particular interest in fintech and operational software.</p><a className="button" href="#work">Selected work ↓</a></header>
+<header className="intro desktopIntro"><p className="label">Technical implementation · Product operations</p><h1>I turn complex tools into working business workflows.</h1><p className="lede">I’m Noah, a manager and the founder of Apex Aircraft Care. I build software to help with the work, then test and troubleshoot it myself.</p><p>I’m pursuing technical implementation and customer success roles, with a particular interest in fintech and operational software.</p><a className="button" href="#work">Selected work ↓</a></header>
 <ProjectHighlights/>
 <section id="career-focus"><h2>Where I want to go next</h2><p>I’m pursuing opportunities in software development, AI, and financial technology. Here’s how those interests connect to the work I’ve done.</p><CareerText/></section>
 
