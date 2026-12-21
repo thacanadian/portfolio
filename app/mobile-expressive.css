@@ -40,7 +40,7 @@
   }
   .mobileMenu nav a:focus-visible { outline-offset: -2px; }
   .content { display: flex; flex-direction: column; }
-  .desktopIntro, .desktopWork { display: none; }
+  .desktopIntro { display: none; }
   .mobileIntro { display: block; order: -2; padding: 4px 0 28px; }
   .content > #work { order: -1; }
   .mobileEyebrow {

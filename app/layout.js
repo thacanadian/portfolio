@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./mobile.css";
 import "./mobile-expressive.css";
+import "./proof.css";
 
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
@@ -12,7 +13,7 @@ const siteUrl = "https://noahkrynicki-portfolio.vercel.app";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Noah Krynicki | Software, AI & Fintech",
+    default: "Noah Krynicki | Technical Implementation & Product Operations",
     template: "%s | Noah Krynicki",
   },
   description:
@@ -21,7 +22,7 @@ export const metadata = {
   creator: "Noah Krynicki",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Noah Krynicki | Software, AI & Fintech",
+    title: "Noah Krynicki | Technical Implementation & Product Operations",
     description: "Software and AI projects, business operations experience, and an interest in fintech from Fort Worth-based builder Noah Krynicki.",
     type: "website",
     url: siteUrl,
@@ -30,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Noah Krynicki | Software, AI & Fintech",
+    title: "Noah Krynicki | Technical Implementation & Product Operations",
     description: "Software and AI projects, business operations experience, and an interest in fintech from Fort Worth-based builder Noah Krynicki.",
   },
 };

@@ -1,0 +1,63 @@
+/* Readable project evidence and keyboard-operated walkthroughs. */
+.proofGridCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.proofCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #354653;
+  border-radius: 9px;
+  background: #111a22;
+  display: flex;
+  flex-direction: column;
+}
+.proofImage { display: block; background: #0b1015; }
+.proofImage img { width: 100%; height: auto; display: block; }
+.proofCardBody { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.proofCard h3 { margin: 12px 0; }
+.proofCard p, .caseSummary p, .walkthrough p { font-size: 16px; line-height: 1.55; }
+.proofOutcome { color: #e2c18a; font-weight: 600; }
+.proofCard .status, .walkthroughLabel, .stepCount, .evidenceNote {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.proofCard .status { align-self: flex-start; }
+.proofLink { margin-top: auto; padding: 10px 0; font-size: 16px; font-weight: 600; }
+.evidenceNote { margin: 20px 0 0; color: #aebbc4; }
+.caseSummary, .walkthrough {
+  border: 1px solid #354653;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  background: #111a22;
+}
+.caseSummary p:last-child, .walkthrough p:last-child { margin-bottom: 0; }
+.walkthroughLabel { color: #a6c9db; font-weight: 600; margin-bottom: 12px; }
+.stepCount { color: #b7c4cd; }
+.walkthrough h3 { margin: 8px 0; }
+.stepControls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.stepControls button {
+  border: 1px solid #577080;
+  background: #192630;
+  color: #e4edf2;
+  border-radius: 5px;
+  font: 600 16px/1.3 Arial, sans-serif;
+  min-height: 44px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.stepControls button:disabled { opacity: .5; cursor: default; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid #e2c18a;
+  outline-offset: 4px;
+}
+.label, .status, .career > li > span { font-size: 14px; }
+.mobileEyebrow, .blueprintCaption span, .mobileProjectCopy small { font-size: 12px; }
+.mobileProof span { font-size: 13px; }
+@media (max-width: 760px) {
+  .proofGridCards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .proofCardBody, .caseSummary, .walkthrough { padding: 16px; }
+  .mobileIntro h1 { max-width: 14ch; }
+}

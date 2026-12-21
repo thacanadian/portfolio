@@ -1,15 +1,15 @@
 export default function MobileIntro() {
   return (
     <header className="mobileIntro">
-      <p className="mobileEyebrow"><span aria-hidden="true" /> Software · AI · Operations</p>
-      <h1>I build tools for real work.</h1>
-      <p className="mobileLead">I’m Noah, a Fort Worth software builder and operations leader. Explore the projects I’ve built and tested.</p>
+      <p className="mobileEyebrow"><span aria-hidden="true" /> Implementation · Operations</p>
+      <h1>I turn tools into working workflows.</h1>
+      <p className="mobileLead">I’m Noah, a Fort Worth software builder pursuing technical implementation and customer success.</p>
       <div className="mobileIntroActions">
         <a className="mobilePrimary" href="#work">Explore work <span aria-hidden="true">↘</span></a>
         <a className="mobileSecondary" href="#about">About me <span aria-hidden="true">→</span></a>
       </div>
       <div className="mobileBlueprint" aria-hidden="true">
-        <div className="blueprintCaption"><span>PROJECT SYSTEMS</span><strong>Build / Test / Ship</strong></div>
+        <div className="blueprintCaption"><span>PROJECT SYSTEMS</span><strong>Build / Test / Improve</strong></div>
         <svg viewBox="0 0 180 112" fill="none" className="blueprintArt">
           <g stroke="#78a8c2" strokeWidth="1" opacity=".5">
             {[0, 1, 2, 3].map(i => <path key={i} d={`M18 ${68-i*13} L87 ${28-i*6} L157 ${49-i*6} L87 ${90-i*13} Z`}/>)}
