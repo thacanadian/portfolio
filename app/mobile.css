@@ -1,0 +1,97 @@
+/* Reflow the portfolio shell on tablets and phones. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img, svg, video {
+  max-width: 100%;
+}
+
+.rail, .content, .about > *, .leads > *, .career li > *,
+.other li > *, .funnel li {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  html { scroll-padding-top: 16px; }
+  body { font-size: 16px; line-height: 1.65; }
+  .rail {
+    position: static;
+    width: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 20px;
+    padding: calc(16px + env(safe-area-inset-top, 0px))
+      max(20px, env(safe-area-inset-right, 0px)) 12px
+      max(20px, env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid var(--border);
+  }
+  .rail .name { font-size: 27px; line-height: 1.2; }
+  .rail > p, .rail .location { display: none; }
+  .rail nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .rail nav a, .rail .contactLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 0;
+  }
+  .rail .contactLinks {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    font-size: 14px;
+  }
+  .content {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px max(24px, env(safe-area-inset-right, 0px))
+      calc(24px + env(safe-area-inset-bottom, 0px))
+      max(24px, env(safe-area-inset-left, 0px));
+  }
+  .content section { padding: 38px 0; scroll-margin-top: 12px; }
+  .intro { padding: 12px 0 36px; }
+  h1 { font-size: clamp(36px, 6.2vw, 54px); }
+  h2 { font-size: clamp(28px, 5vw, 40px); }
+  h3 { font-size: clamp(24px, 4vw, 29px); }
+  .lede { font-size: 19px; }
+  .feature { padding: 24px 0; margin: 16px 0; }
+  .leads { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .careerAnswer { min-height: 0; }
+  .tableWrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tableWrap table { min-width: 440px; }
+  .legalCard { margin: 32px auto; padding: 0 20px; }
+  .galleryNav .shell { gap: 16px; flex-wrap: wrap; padding-inline: 20px; }
+  #contact { padding: 22px; margin: 16px 0; }
+  .resumePage { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 560px) {
+  .rail { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rail nav { grid-column: 1; grid-row: 2; gap: 2px 18px; }
+  .rail .contactLinks { grid-row: 3; gap: 0 16px; }
+  .rail .contactLinks a { min-height: 36px; }
+  .content { padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
+  h1 { font-size: clamp(32px, 9vw, 46px); line-height: 1.13; }
+  .career li, .other li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .other small { grid-column: 1; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .about > img { width: min(180px, 100%); }
+  .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wordChoices { gap: 8px 16px; }
+  .wordChoices button { font-size: 26px; }
+  .resumeActions { flex-wrap: wrap; }
+  figure { margin: 20px 0; }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .readingProgress { height: 2px; }
+}

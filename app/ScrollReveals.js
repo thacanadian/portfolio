@@ -27,7 +27,7 @@ export default function ScrollReveals() {
     }
     function start() {
       stop();
-      if (preference.matches) return;
+      if (preference.matches || window.matchMedia("(max-width: 900px), (pointer: coarse)").matches) return;
       const seen = new WeakSet();
       observer = new IntersectionObserver(entries => {
         entries.forEach(({target, isIntersecting}) => {
