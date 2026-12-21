@@ -26,7 +26,7 @@ export const proof = [
     ]
   },
   {
-    cover: "/projects/leadsai-cover.webp",
+    cover: "/projects/leadsai.png",
     id: "leadsai", name: "LeadsAI", tool: "Prospecting workspace",
     status: "In beta", outcome: "Sourced 2,000+ business leads; used by 3 people.",
     choice: "React Native and Electron clients share a Node.js API and SQLite storage.",
