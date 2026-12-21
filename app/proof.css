@@ -234,3 +234,41 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: 6px;
   margin-bottom: 8px;
 }
+
+/* Feather artwork into its surrounding surface while keeping the center clear. */
+.projectCover,
+.content section > .projectCover {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+@supports (mask-composite: intersect) or (-webkit-mask-composite: source-in) {
+  .projectCover img,
+  .dashboardEvidence img,
+  .content section figure img,
+  .moreAeroOps img,
+  .about > img {
+    --fade-side: 5%;
+    --fade-top: 5%;
+    --fade-bottom: 20%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 var(--fade-side), #000 calc(100% - var(--fade-side)), transparent),
+      linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    mask-image:
+      linear-gradient(to right, transparent, #000 var(--fade-side), #000 calc(100% - var(--fade-side)), transparent),
+      linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .content section figure img, .dashboardEvidence img, .about > img {
+    --fade-side: 3%;
+    --fade-top: 3%;
+    --fade-bottom: 9%;
+    border-color: transparent;
+  }
+  .moreAeroOps img { border-color: transparent; }
+}
+@media (forced-colors: active) {
+  .projectCover img, .dashboardEvidence img, .content section figure img,
+  .moreAeroOps img, .about > img { -webkit-mask: none; mask: none; }
+}
