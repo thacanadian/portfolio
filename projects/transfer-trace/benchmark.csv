@@ -1,0 +1,11 @@
+seed,method,total_rings,alerts_reviewed,distinct_rings_found,false_alerts
+42,network,18,20,9,11
+42,dollar,18,20,6,14
+43,network,18,20,10,10
+43,dollar,18,20,7,13
+44,network,18,20,8,12
+44,dollar,18,20,3,17
+45,network,18,20,7,13
+45,dollar,18,20,5,15
+46,network,18,20,7,13
+46,dollar,18,20,6,14

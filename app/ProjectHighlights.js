@@ -19,6 +19,7 @@ export default function ProjectHighlights() {
             <h3>{p.name}</h3>
             <p className="proofOutcome">{p.outcome}</p>
             <p><strong>Technical choice</strong> · {p.choice}</p>
+            {p.demo && <a className="foldRepo" href={p.demo}>Investigate a sample case →</a>}
             <details className="projectFold">
               <summary><span>Project details</span><span className="foldIcon" aria-hidden="true"/></summary>
               <div className="foldContent">

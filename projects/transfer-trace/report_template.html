@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transfer Trace · Investigations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101512;color:#edf1e9;font:15px system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #354139;padding:16px max(5vw,18px)}header b{letter-spacing:-.04em;font-size:21px}.brand{display:flex;align-items:center;gap:11px}.mark{background:#b5f579;color:#152014;width:33px;height:33px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:22px}.tag,.mono,th,select{font-family:ui-monospace,monospace}.tag{color:#b3eda0;font-size:12px}main{max-width:1200px;margin:auto;padding:32px 24px 45px}h1{font-size:clamp(33px,5vw,58px);line-height:1.02;letter-spacing:-.055em;margin:0 0 9px}h2{letter-spacing:-.035em;font-size:23px;margin:0}p{color:#bbc8bb;line-height:1.5;margin:5px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;gap:1px;border:1px solid #39473b;background:#39473b;border-radius:10px;overflow:hidden}.stats>div{background:#1b231d;padding:15px 18px}.stats strong{font-size:28px;display:block;color:#d0f5b7;letter-spacing:-.04em}.stats small{color:#c1cabc}.work{display:grid;grid-template-columns:244px 1fr;gap:16px}.panel{border:1px solid #364239;border-radius:12px;background:#19211b;overflow:hidden}.heading{padding:17px 19px;border-bottom:1px solid #344038}.queue{overflow:auto;max-height:480px}.queue button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:transparent;color:#d7e1d7;border:none;border-bottom:1px solid #2c372f;padding:12px 16px;cursor:pointer}.queue button[aria-pressed=true]{background:#2c412d;box-shadow:inset 3px 0 #b5f579}.queue small{color:#afbdaf;display:block;margin-top:3px}.rank{font:12px ui-monospace,monospace;color:#9ead9e}.switch{display:none}select{padding:10px;color:#edf1e9;background:#28352a;border:1px solid #536456;border-radius:6px}.casehead{padding:15px 20px}.casehead p{font-size:14px}.map{background-color:#141c17;background-image:radial-gradient(#3b493d 1px, transparent 1px);background-size:16px 16px;overflow:auto;border-block:1px solid #324036}.map svg{display:block;width:100%;max-height:370px;min-width:465px}.node{cursor:pointer}.node:focus rect,.node:hover rect{stroke:#fff;stroke-width:2}.fact{min-height:66px;padding:13px 20px;font-size:14px;color:#e2e9df}.fact b{color:#c5efa8}details{margin-top:16px;padding:15px 18px}summary{cursor:pointer;font-weight:650}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;text-align:left}th{font-weight:400;font-size:11px;color:#b5c3b5}td,th{padding:8px;border-bottom:1px solid #344038;white-space:nowrap}.bench{margin-top:22px;padding:20px}.bench p{font-size:13px;max-width:85ch;margin-top:12px}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #d6f99c;outline-offset:-3px}@media(max-width:760px){main{padding:24px 14px}.work{grid-template-columns:1fr}.desktopqueue{display:none}.switch{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats{margin:18px 0}.stats>div{padding:10px}.stats strong{font-size:23px}.stats small{font-size:11px}.map svg{min-width:0}.casehead,.fact,.bench{padding:14px}.switch select{max-width:72%}}
+</style></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">⇄</span><b>Transfer Trace</b></div><span class="tag">Synthetic ledger</span></header>
+<main><h1>Ring investigations</h1><p id="intro"></p>
+<div class="stats"><div><strong id="alerts"></strong><small>Cases in review</small></div><div><strong id="rings"></strong><small>Planted rings found</small></div><div><strong id="false"></strong><small>False alerts</small></div></div>
+<div class="work"><aside class="panel desktopqueue"><div class="heading"><h2>Review queue</h2></div><div class="queue" id="queue"></div></aside>
+<label class="switch">Review queue <select id="picker"></select></label>
+<section class="panel"><div class="casehead"><h2 id="title"></h2><p id="reason"></p></div><div class="map" id="map"></div><div id="fact" class="fact" aria-live="polite"></div></section></div>
+<details class="panel" id="evidence"><summary>Transfer evidence</summary><div class="tablewrap"><table><thead><tr><th>Time</th><th>From</th><th>To</th><th>Amount</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
+<section class="panel bench"><h2>Benchmark</h2><div class="tablewrap"><table><thead><tr><th>Method</th><th>Reviewed</th><th>Rings found</th><th>False alerts</th></tr></thead><tbody id="results"></tbody></table></div><p id="method"></p></section></main>
+<script>
+const data=/*PAYLOAD*/null, byId=id=>document.getElementById(id), money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'}), time=m=>'Day '+(1+Math.floor(m/1440))+' · '+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+byId('intro').textContent=data.transfers.toLocaleString()+' synthetic transfers across '+data.accounts+' accounts over seven days.';
+byId('alerts').textContent=data.graph.reviewed;byId('rings').textContent=data.graph.found+' / '+data.rings;byId('false').textContent=data.graph.false;
+function row(parent,values){const tr=document.createElement('tr');for(const val of values){const td=document.createElement('td');td.textContent=val;tr.append(td)}parent.append(tr)}
+for(const [name,result] of [['Network pattern',data.graph],['Largest outgoing transfer',data.baseline]])row(byId('results'),[name,result.reviewed,result.found+' / '+data.rings,result.false]);
+byId('method').textContent='Same '+data.budget+'-account review budget. Each planted ring has one labeled forwarding account. Other reviewed accounts count as false alerts. The dollar rule ranks senders by their largest outgoing transfer of at least $1,000. Seed '+data.seed+' uses simulated rings and legitimate merchant settlements with overlapping patterns.';
+const svgNS='http://www.w3.org/2000/svg';
+function shape(type,attrs,parent,words){const el=document.createElementNS(svgNS,type);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(words!==undefined)el.textContent=words;parent.append(el);return el}
+function show(index){
+const c=data.cases[index], outbound=c.payment, rank=String(index+1).padStart(2,'0');
+byId('picker').value=index;[...byId('queue').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+byId('title').textContent='Case '+rank+' · '+c.account;
+byId('reason').textContent=c.senders+' senders transferred '+money(c.received)+' to this account. Within '+c.span+' minutes of the first receipt, it sent '+money(outbound.cents)+' to '+outbound.target+'.';
+byId('ledger').replaceChildren();for(const t of [...c.receipts,outbound])row(byId('ledger'),[time(t.minute),t.source,t.target,money(t.cents)]);
+const senders=[...new Set(c.receipts.map(t=>t.source))], h=Math.max(210,senders.length*43+40), mid=(h+20)/2;
+const map=byId('map');map.replaceChildren();const svg=shape('svg',{viewBox:'0 0 530 '+h,role:'group','aria-label':'Interactive transfer network'},map);
+const marker=shape('marker',{id:'arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},shape('defs',{},svg));shape('path',{d:'M0 0L10 5L0 10Z',fill:'#86ad86'},marker);
+function line(x1,y1,x2,y2){shape('line',{x1,y1,x2,y2,stroke:'#86ad86','stroke-width':1.6,'marker-end':'url(#arrow)'},svg)}
+function caption(x,t){shape('text',{x,y:21,fill:'#b9c6b7','font-size':12,'text-anchor':'middle'},svg,t)}
+function node(x,y,id,hot,description){
+ const g=shape('g',{class:'node',role:'button',tabindex:0,'aria-label':'Inspect '+id},svg);
+ shape('rect',{x:x-49,y:y-14,width:98,height:28,rx:6,fill:hot?'#b5f579':'#26352b',stroke:hot?'#b5f579':'#526c55'},g);
+ shape('text',{x,y:y+4,'text-anchor':'middle','font-family':'monospace','font-size':13,fill:hot?'#132014':'#e2eade'},g,id);
+ function inspect(){byId('fact').replaceChildren();const b=document.createElement('b');b.textContent=id+' · ';byId('fact').append(b,description)}
+ g.onclick=inspect;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect()}};return inspect
+}
+caption(72,'Senders');caption(264,'Forwarder');caption(458,'Recipient');
+const positions=senders.map((_,i)=>48+i*((h-72)/Math.max(1,senders.length-1)));
+positions.forEach(y=>line(122,y,214,mid));line(314,mid,408,mid);
+senders.forEach((id,i)=>{const ts=c.receipts.filter(t=>t.source===id);node(72,positions[i],id,false,'Sent '+money(ts.reduce((a,t)=>a+t.cents,0))+' across '+ts.length+' transfer(s) in this window.')});
+node(458,mid,outbound.target,false,'Received '+money(outbound.cents)+' from '+c.account+' at '+time(outbound.minute)+'.');
+node(264,mid,c.account,true,'Outgoing amount equals '+(c.ratio*100).toFixed(1)+'% of receipts in this window. Select an account to inspect its transfers.')();
+}
+data.cases.forEach((c,i)=>{const option=new Option((i+1)+' · '+c.account,i);byId('picker').add(option);
+ const btn=document.createElement('button');btn.innerHTML='<span class="rank">'+String(i+1).padStart(2,'0')+'</span><span><b class="mono">'+c.account+'</b><small>'+c.senders+' senders · '+c.span+' min</small></span>';btn.onclick=()=>show(i);byId('queue').append(btn)});
+byId('picker').onchange=e=>show(Number(e.target.value));if(data.cases.length)show(0);
+</script></body></html>

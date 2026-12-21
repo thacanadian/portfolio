@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 335" role="img" aria-labelledby="title desc">
+<title id="title">Transfer Trace — a flagged account</title><desc id="desc">In the first synthetic case, ten senders paid account AC-1438. It forwarded $10,640.82 within 41 minutes.</desc>
+<defs><radialGradient id="halo"><stop stop-color="#94d6ab" stop-opacity=".16"/><stop offset="1" stop-color="#94d6ab" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="410" cy="168" rx="385" ry="165" fill="url(#halo)"/>
+<g fill="none" stroke="#598a78" stroke-width="2">
+<path d="M103 68 Q195 68 326 163 M131 91 Q202 91 326 163 M100 114 Q203 114 326 163 M147 137 L326 163 M113 160 L326 163 M150 183 L326 163 M117 206 L326 163 M138 229 Q203 229 326 163 M109 252 Q195 252 326 163 M143 275 Q220 275 326 163"/>
+<path d="M355 163 H637" stroke="#b6efae" stroke-width="3"/><path d="m627 155 12 8-12 8" stroke="#b6efae" stroke-width="3"/>
+</g>
+<g fill="#a9d3bf"><circle cx="103" cy="68" r="5"/><circle cx="131" cy="91" r="5"/><circle cx="100" cy="114" r="5"/><circle cx="147" cy="137" r="5"/><circle cx="113" cy="160" r="5"/><circle cx="150" cy="183" r="5"/><circle cx="117" cy="206" r="5"/><circle cx="138" cy="229" r="5"/><circle cx="109" cy="252" r="5"/><circle cx="143" cy="275" r="5"/></g>
+<circle cx="340" cy="163" r="32" fill="#b8efad" fill-opacity=".12"/><circle cx="340" cy="163" r="16" fill="#b8efad"/><circle cx="659" cy="163" r="14" fill="#142622" stroke="#9ac9b8" stroke-width="3"/>
+<g font-family="monospace" text-anchor="middle"><g fill="#b7cfc6" font-size="16"><text x="128" y="307">10 senders</text><text x="340" y="226">Forwarder</text><text x="659" y="226">Recipient</text></g><g fill="#d7eadf" font-size="20"><text x="340" y="204">AC-1438</text><text x="659" y="204">AC-1803</text><text x="493" y="143">$10,640.82</text></g></g>
+</svg>

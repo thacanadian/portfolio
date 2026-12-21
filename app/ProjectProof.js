@@ -1,4 +1,7 @@
+import {transferTrace} from './TransferTraceStudy';
+
 export const proof = [
+  transferTrace,
   {
     cover: "/projects/apex.png",
     id: "apex-aircraft-care", name: "Apex Aircraft Care", tool: "AeroDetail OS",
