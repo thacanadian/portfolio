@@ -3,7 +3,7 @@ import HeroProof from './HeroProof';
 export default function MobileIntro() {
   return (
     <header className="mobileIntro">
-      <p className="mobileEyebrow"><span aria-hidden="true" /> Implementation · Operations</p>
+      <p className="mobileEyebrow"><span aria-hidden="true" /> Implementation · Customer success</p>
       <HeroHeadline/>
       <p className="mobileLead">I’m Noah, a manager and founder who builds software for real operations. I’m pursuing technical implementation and customer success.</p>
       <div className="mobileIntroActions">

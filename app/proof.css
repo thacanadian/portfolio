@@ -162,3 +162,53 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .heroProof a > span { font-size: 13px; }
   .heroProof strong { font-size: clamp(22px,6vw,30px); }
 }
+
+/* Give opened studies the full reading column. */
+.proofCard:has(.projectFold[open]) { grid-column: 1 / -1; }
+.proofCard:has(.projectFold[open]) .proofImage img {
+  max-height: 340px;
+  object-fit: contain;
+}
+.proofCard p, .caseSummary p, .walkthrough p, .foldContent p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.proofCard .status, .walkthroughLabel, .stepCount, .evidenceNote { font-size: 15px; }
+.foldContent { max-width: 75ch; }
+.foldContent h4 { font-size: 19px; }
+.productPreview {
+  margin: 16px 0 24px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #405666;
+  border-radius: 8px;
+  background: #0d161e;
+}
+.productPreview .previewKicker { color: #a6c9db; font-size: 15px; font-weight: 600; }
+.productPreview h4 { font: 400 26px/1.25 Georgia,serif; margin: 8px 0 12px; }
+.productPreview label { display: block; font-weight: 600; margin: 12px 0 6px; }
+.productPreview select, .productPreview button {
+  font: 16px/1.4 Arial,sans-serif;
+  min-height: 44px;
+  border: 1px solid #577080;
+  border-radius: 5px;
+  padding: 9px 12px;
+  color: #e4edf2;
+  background: #192630;
+}
+.productPreview select { width: min(100%, 360px); }
+.productPreview button { cursor: pointer; font-weight: 600; }
+.productPreview button:hover { border-color: #e2c18a; }
+.previewResult {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 2px solid #78a8c2;
+  padding: 10px 14px;
+  margin: 16px 0;
+}
+.previewResult b { color: #e2c18a; }
+.productPreview .previewFeedback { color: #a8d8b8; margin: 10px 0 0; }
+.previewFeedback:empty { display: none; }
+@media (max-width: 760px) {
+  .proofCard p, .caseSummary p, .walkthrough p, .foldContent p { font-size: 17px; }
+}

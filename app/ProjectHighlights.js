@@ -1,6 +1,7 @@
 import {proof} from './ProjectProof';
 import {cases} from './CaseStudies';
 import ProjectWalkthrough from './ProjectWalkthrough';
+import ProductPreview from './ProductPreview';
 
 export default function ProjectHighlights() {
   return <section id="work" className="proofSection">
@@ -20,6 +21,7 @@ export default function ProjectHighlights() {
             <details className="projectFold">
               <summary><span>Project details</span><span className="foldIcon" aria-hidden="true"/></summary>
               <div className="foldContent">
+                <ProductPreview id={p.id} name={p.name}/>
                 <h4>The problem</h4><p>{study.problem}</p>
                 <h4>My role</h4><p>{study.role}</p>
                 <h4>What I built</h4><p>{study.build}</p>

@@ -1,9 +1,9 @@
 "use client";
 import {useState} from "react";
 const interests = [
- {name:"Software", heading:"I build tools around work I actually do.", text:"LeadsAI grew out of prospecting for my own business. AeroDetail OS helps me manage Apex’s leads, quotes, and jobs. I’m looking to bring that practical approach into a software role.", href:"/projects#leadsai", link:"Explore LeadsAI"},
- {name:"AI", heading:"I want AI to do useful work.", text:"With CASPER, I connect an assistant to Gmail, documents, and Monday CRM. My work includes API permissions, coding, AI-assisted development, and testing. GitHub access and memory across chats still need work.", href:"/projects#casper", link:"Explore CASPER"},
- {name:"Fintech", heading:"I want to bring that experience into finance.", text:"At Andy’s, I work with till controls, labor costs, and business performance. At Apex, I built pricing and quoting workflows. I’m interested in applying my software and integration experience to financial products while learning the industry.", href:"#experience", link:"See my operations experience"}
+ {name:"Implementation", heading:"I like getting tools working in context.", text:"With CASPER, I set up API permissions, tested integrations, and troubleshot workflows for Gmail, documents and Monday CRM. I want to bring that hands-on approach to technical implementation.", href:"/projects#casper", link:"Explore CASPER"},
+ {name:"Customer success", heading:"I understand the work behind adoption.", text:"At Andy’s, I train teammates and resolve escalations. At Apex, I built quoting and job workflows around the needs of a service business. I’d bring that combination of training and troubleshooting to customers.", href:"#experience", link:"See my operations experience"},
+ {name:"Fintech", heading:"I’m interested in financial workflows.", text:"At Andy’s, I work with till controls, labor costs and business performance. At Apex, I built pricing and quoting workflows. I’m interested in applying that experience to financial products while learning the industry.", href:"#experience", link:"See my operations experience"}
 ];
 export default function CareerText(){
  const [active,setActive]=useState(0);
