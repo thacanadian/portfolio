@@ -212,3 +212,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 760px) {
   .proofCard p, .caseSummary p, .walkthrough p, .foldContent p { font-size: 17px; }
 }
+
+/* Covers from the GitHub profile are displayed at their original aspect ratio. */
+.projectCover {
+  overflow: hidden;
+  background: #101820;
+  border-bottom: 1px solid #354653;
+}
+.projectCover img { display: block; width: 100%; height: auto; }
+.proofCard:has(.projectFold[open]) .projectCover img {
+  max-height: 380px;
+  object-fit: contain;
+}
+.content section > .projectCover { border: 1px solid #354653; border-radius: 8px; }
+.dashboardEvidence { margin: 18px 0; }
+.moreAeroOps img {
+  grid-column: 1 / -1;
+  width: min(100%, 420px);
+  height: auto;
+  border: 1px solid #354653;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}

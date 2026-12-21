@@ -2,6 +2,7 @@ import {proof} from './ProjectProof';
 import {cases} from './CaseStudies';
 import ProjectWalkthrough from './ProjectWalkthrough';
 import ProductPreview from './ProductPreview';
+import ProjectCover from './ProjectCover';
 
 export default function ProjectHighlights() {
   return <section id="work" className="proofSection">
@@ -12,7 +13,7 @@ export default function ProjectHighlights() {
       {proof.map(p=>{
         const study=cases.find(c=>c.id===p.id);
         return <article key={p.id} id={p.id} className="proofCard">
-          {p.image && <div className="proofImage"><img src={p.image} alt={p.alt} loading="lazy" width="720" height="382"/></div>}
+          <ProjectCover project={p}/>
           <div className="proofCardBody">
             <span className="status">{p.status}</span>
             <h3>{p.name}</h3>
@@ -22,6 +23,7 @@ export default function ProjectHighlights() {
               <summary><span>Project details</span><span className="foldIcon" aria-hidden="true"/></summary>
               <div className="foldContent">
                 <ProductPreview id={p.id} name={p.name}/>
+                {p.image && <figure className="dashboardEvidence"><img src={p.image} alt={p.alt} loading="lazy"/><figcaption>{p.tool} dashboard</figcaption></figure>}
                 <h4>The problem</h4><p>{study.problem}</p>
                 <h4>My role</h4><p>{study.role}</p>
                 <h4>What I built</h4><p>{study.build}</p>

@@ -1,5 +1,6 @@
 export const proof = [
   {
+    cover: "/projects/apex.png",
     id: "apex-aircraft-care", name: "Apex Aircraft Care", tool: "AeroDetail OS",
     status: "Live business", outcome: "Used the internal tool for 2 completed detailing jobs.",
     choice: "Python, JavaScript and SQLite keep quoting and job records in a local workspace.",
@@ -12,6 +13,7 @@ export const proof = [
     ]
   },
   {
+    cover: "/projects/formforge.png",
     id: "formforge", name: "FormForge", tool: "Fitness workspace",
     status: "In beta", outcome: "Tested with 20+ beta users.",
     choice: "A Go backend supports the fitness workspace, with local-first storage and an optional AI coach.",
@@ -24,6 +26,7 @@ export const proof = [
     ]
   },
   {
+    cover: "/projects/leadsai-cover.webp",
     id: "leadsai", name: "LeadsAI", tool: "Prospecting workspace",
     status: "In beta", outcome: "Sourced 2,000+ business leads; used by 3 people.",
     choice: "React Native and Electron clients share a Node.js API and SQLite storage.",
@@ -35,6 +38,7 @@ export const proof = [
     ]
   },
   {
+    cover: "/projects/casper.png",
     id: "casper", name: "CASPER", tool: "Android assistant",
     status: "In development", outcome: "Personally tested Gmail sending, document creation and Monday item creation.",
     choice: "Android permissions and a separate risk policy keep confirmation decisions outside the model.",
