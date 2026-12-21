@@ -272,3 +272,51 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .projectCover img, .dashboardEvidence img, .content section figure img,
   .moreAeroOps img, .about > img { -webkit-mask: none; mask: none; }
 }
+
+/* A restrained metallic rim brings the artwork forward on interaction. */
+.projectCover {
+  position: relative;
+  isolation: isolate;
+}
+.projectCover::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(222, 207, 172, .72);
+  border-radius: 5px;
+  box-shadow: inset 0 0 18px rgba(205, 175, 113, .12),
+    0 0 12px rgba(205, 175, 113, .14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.proofCard {
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.projectCover img {
+  transition: filter .25s ease;
+}
+.proofCard:focus-within {
+  border-color: #b7a582;
+  box-shadow: 0 0 0 1px rgba(222, 207, 172, .2), 0 0 20px rgba(205, 175, 113, .12);
+}
+.proofCard:focus-within .projectCover::after {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proofCard:hover {
+    border-color: #b7a582;
+    box-shadow: 0 0 0 1px rgba(222, 207, 172, .2), 0 0 24px rgba(205, 175, 113, .16);
+  }
+  .proofCard:hover .projectCover::after,
+  .projectCover:hover::after { opacity: 1; }
+  .proofCard:hover .projectCover img,
+  .projectCover:hover img { filter: brightness(1.06); }
+  .content section figure img:hover, .moreAeroOps img:hover {
+    outline: 1px solid #c4b18a;
+    outline-offset: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proofCard, .projectCover img, .projectCover::after { transition: none; }
+}
